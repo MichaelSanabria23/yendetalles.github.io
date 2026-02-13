@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Un mensaje para ustedes · 14 de febrero</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* [MANTENGO TODOS TUS ESTILOS EXACTAMENTE IGUALES] */
+    :root {
+      --fondo: #fff9f5;
+      --fondo-alt: #fef7f2;
+      --texto-principal: #4a3b3c;
+      --texto-secundario: #8b7a7a;
+      --accento: #e6b8b7;
+      --accento-oscuro: #c2877b;
+      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --transicion: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--fondo);
+      color: var(--texto-principal);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      animation: pageFadeIn 1.8s ease forwards;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    html, body { height: 100%; width: 100%; overflow-x: hidden; }
+
+    @keyframes pageFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 1.8rem 1.8rem 2rem;
+      background-color: var(--fondo);
+      box-shadow: 0 0 40px rgba(230, 184, 183, 0.08);
+      position: relative;
+    }
+
+    .wrapper::before {
+      content: "✦";
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--accento);
+      font-size: 18px;
+      letter-spacing: 8px;
+      opacity: 0.5;
+    }
+
+    header {
+      margin-top: 0.8rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      animation: fadeSlideDown 1.2s ease 0.2s both;
+    }
+
+    .fecha-fija {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--accento-oscuro);
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      font-family: var(--sans);
+      word-spacing: 2px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.9rem;
+      letter-spacing: -0.01em;
+      color: #5e4a4b;
+      margin-bottom: 0.2rem;
+      line-height: 1.2;
+    }
+
+    .mensaje-principal {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.2rem 0;
+      width: 100%;
+    }
+
+    .frase-container {
+      max-width: 580px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 0.4rem;
+    }
+
+    .frase-romantica {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #3f3233;
+      margin-bottom: 1.8rem;
+      word-break: break-word;
+      white-space: pre-wrap;
+      letter-spacing: -0.3px;
+      opacity: 0;
+      animation: fraseRevelado 2s ease forwards;
+      animation-delay: 0.8s;
+      text-shadow: 0 2px 10px rgba(230, 184, 183, 0.15);
+    }
+
+    @keyframes fraseRevelado {
+      0% { opacity: 0; transform: translateY(18px); filter: blur(2px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .icono-brillo {
+      display: inline-block;
+      font-size: 1.6rem;
+      color: var(--accento);
+      opacity: 0.35;
+      margin: 0 0.5rem;
+      animation: pulse 3.5s infinite ease-in-out;
+    }
+
+    .icono-corazon {
+      display: inline-block;
+      font-size: 1.4rem;
+      color: #ecc7c5;
+      opacity: 0.5;
+      margin-top: 0.8rem;
+      animation: float 4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.04); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .firma {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--texto-secundario);
+      letter-spacing: 1.2px;
+      font-weight: 300;
+      font-family: var(--sans);
+      border-top: 0.5px solid rgba(230, 184, 183, 0.4);
+      padding-top: 1.8rem;
+      opacity: 0;
+      animation: fadeIn 1.8s ease 1.8s both;
+    }
+
+    .firma i {
+      color: #e1a7a5;
+      margin-left: 5px;
+      font-size: 0.9rem;
+    }
+
+    .ambient-player {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      background: rgba(255, 245, 240, 0.8);
+      backdrop-filter: blur(8px);
+      border: 0.3px solid rgba(230, 184, 183, 0.6);
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-size: 0.8rem;
+      color: #6d5252;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      cursor: pointer;
+      z-index: 99;
+      transition: var(--transicion);
+      font-family: var(--sans);
+      letter-spacing: 0.5px;
+    }
+
+    .ambient-player i { font-size: 0.9rem; color: #c2877b; }
+    .ambient-player:hover { background: #f3e0dd; }
+
+    .dark-mode-toggle {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: rgba(255, 245, 240, 0.8);
+      backdrop-filter: blur(8px);
+      border: none;
+      border-radius: 40px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      color: #6d5252;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      cursor: pointer;
+      z-index: 99;
+      transition: var(--transicion);
+      border: 0.3px solid rgba(230,184,183,0.6);
+    }
+
+    .dark-mode-toggle i { font-size: 0.8rem; }
+
+    body.dark-romantico {
+      --fondo: #2e282a;
+      --fondo-alt: #382e30;
+      --texto-principal: #f1e7e4;
+      --texto-secundario: #ccbcb8;
+      --accento: #b89694;
+      --accento-oscuro: #dbb6b2;
+    }
+
+    body.dark-romantico .wrapper { background-color: #2e282a; }
+    body.dark-romantico .fecha-fija { color: #dcb6b2; }
+    body.dark-romantico h1,
+    body.dark-romantico .frase-romantica { color: #f7e8e5; }
+    body.dark-romantico .firma { color: #c9b1ae; }
+    body.dark-romantico .ambient-player,
+    body.dark-romantico .dark-mode-toggle {
+      background: rgba(50, 40, 45, 0.8);
+      color: #f0dad8;
+      border-color: #956b6b;
+    }
+
+    @media (max-width: 480px) {
+      .wrapper { padding: 1.2rem 1rem; }
+      h1 { font-size: 1.7rem; }
+      .frase-romantica { font-size: 1.7rem; }
+    }
+
+    .random-badge {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      color: #b99b99;
+      letter-spacing: 1.5px;
+      font-style: italic;
+      opacity: 0.6;
+    }
+
+    .detail-left, .detail-right {
+      position: absolute;
+      font-size: 1.1rem;
+      color: var(--accento);
+      opacity: 0.2;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body id="body">
+  <div class="wrapper">
+    <span class="detail-left" style="top: 15%; left: 4%;">✨</span>
+    <span class="detail-right" style="bottom: 20%; right: 5%;">🌸</span>
+
+    <header>
+      <div class="fecha-fija" id="fechaDinamica">14 · Febrero · 2026</div>
+      <h1>Un mensaje para ustedes</h1>
+    </header>
+
+    <section class="mensaje-principal">
+      <div class="frase-container">
+        <span class="icono-brillo">✦</span>
+        <div class="frase-romantica" id="frasePrincipal"></div>
+        <span class="icono-brillo">✧</span>
+        <div style="width: 100%; text-align: center; margin-top: 0.8rem;">
+          <i class="fas fa-heart icono-corazon"></i>
+        </div>
+        <div class="random-badge">✧ hoy te ha tocado este mensaje ✧</div>
+      </div>
+    </section>
+
+    <div class="firma">
+      Con amor, YenDetalles <i class="fas fa-heart"></i>
+    </div>
+    <span style="text-align: center; font-size: 0.7rem; color: #bba7a5; margin-top: 0.5rem; letter-spacing: 2px;">✧ sólo para vosotros ✧</span>
+  </div>
+
+  <!-- BOTÓN MÚSICA AMBIENTE -->
+  <button class="ambient-player" id="ambientBtn">
+    <i class="fas fa-headphones-alt"></i> 
+    <span id="ambientText">Encender ambiente</span>
+  </button>
+
+  <!-- BOTÓN MODO OSCURO -->
+  <button class="dark-mode-toggle" id="darkModeBtn">
+    <i class="fas fa-moon"></i> <span>oscuro</span>
+  </button>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // -------------------------------------------------------------
+      // 1. FRASES ROMÁNTICAS (colección exclusiva)
+      // -------------------------------------------------------------
+      const coleccionFrases = [
+        `“El amor no se mide en días,\nsino en las veces que se eligen incluso en silencio.\nHoy, 14 de febrero, celebren eso que solo ustedes saben.”`,
+        `“Y en la quietud del 14 de febrero,\ntu nombre sigue siendo mi lugar favorito.”`,
+        `“No necesito mil corazones.\nCon el tuyo latiendo cerca del mío, basta.”`,
+        `“Te elijo hoy.\nTe elijo siempre.\nSin pausa, sin ruido, sin fecha de vencimiento.”`,
+        `“Que este 14 de febrero no sea un trámite,\nsino el recordatorio de que el amor late incluso en lo pequeño.”`,
+        `“Gracias por existir.\nGracias por quedarte.\nGracias por hacer de la rutina un refugio.”`,
+        `“El amor no siempre es llama.\nA veces es brasa que calma, sin quemar.”`,
+        `“Si el amor fuera un idioma,\nel nuestro sería solo de susurros y miradas.”`,
+        `“Hoy no quiero flores.\nQuiero tu paz, tu risa, tu mano en la mía.”`,
+        `“No hay 14 de febrero sin ti.\nNo hay celebración más grande que tu presencia.”`,
+        `“Que nunca se nos olvide:\nel amor también se cuida los martes.”`,
+        `“Tenerte es mi día de San Valentín perpetuo.\nHoy solo lo firmamos con tinta roja.”`,
+        `“Amar no es mirarse el uno al otro,\nes mirar juntos en la misma dirección.\nY nosotros, sin brújula, siempre encontramos norte.”`,
+        `“Lo nuestro no es un momento.\nEs una construcción silenciosa,\n14 de febrero tras 14 de febrero.”`,
+        `“El mejor regalo del 14 de febrero\nno es el detalle, sino tenerte cerca.”`,
+        `“Que el amor no sea solo hoy,\nsino cada latido compartido.”`
+      ];
+
+      // Seleccionar frase aleatoria
+      const indiceAleatorio = Math.floor(Math.random() * coleccionFrases.length);
+      document.getElementById('frasePrincipal').innerHTML = coleccionFrases[indiceAleatorio];
+
+      // -------------------------------------------------------------
+      // 2. FECHA FIJA (siempre 14 de febrero)
+      // -------------------------------------------------------------
+      const fechaSpan = document.querySelector('.fecha-fija');
+      const today = new Date();
+      fechaSpan.innerHTML = '14 · Febrero · ' + today.getFullYear();
+
+      // -------------------------------------------------------------
+      // 3. ✅ MÚSICA AMBIENTE - TU MP3 DESCARGADO
+      //    SOLO CAMBIA EL NOMBRE DEL ARCHIVO AQUÍ ABAJO
+      // -------------------------------------------------------------
+      const ambientBtn = document.getElementById('ambientBtn');
+      const ambientText = document.getElementById('ambientText');
+      
+      // Crear reproductor de audio ambiente
+      const ambientAudio = new Audio();
+      
+      // 🎵 ¡CAMBIA ESTO POR EL NOMBRE DE TU MP3!
+      ambientAudio.src = 'photograph.mp3';  // <-- PON AQUÍ EL NOMBRE DE TU ARCHIVO
+      
+      ambientAudio.loop = true;
+      ambientAudio.volume = 0.3; // Volumen suave
+      
+      let ambienteActivo = false;
+
+      ambientBtn.addEventListener('click', function() {
+        if (!ambienteActivo) {
+          ambientAudio.play()
+            .then(() => {
+              ambienteActivo = true;
+              ambientBtn.innerHTML = '<i class="fas fa-music"></i> Ambiente encendido';
+              ambientText.innerText = 'Ambiente encendido';
+            })
+            .catch(error => {
+              console.log("Error al reproducir audio:", error);
+              ambientBtn.innerHTML = '<i class="fas fa-volume-mute"></i> Activar audio';
+              ambientText.innerText = 'Activar audio';
+              
+              // Mensaje de ayuda si falla
+              alert('No se encuentra el archivo: ' + ambientAudio.src + '\n\nAsegúrate de que:\n1. El archivo MP3 esté en la misma carpeta\n2. El nombre no tenga espacios ni ñ\n3. Se llame exactamente igual');
+            });
+        } else {
+          ambientAudio.pause();
+          ambienteActivo = false;
+          ambientBtn.innerHTML = '<i class="fas fa-headphones-alt"></i> Encender ambiente';
+          ambientText.innerText = 'Encender ambiente';
+        }
+      });
+
+      // -------------------------------------------------------------
+      // 4. MODO OSCURO ROMÁNTICO
+      // -------------------------------------------------------------
+      const bodyEl = document.body;
+      const darkBtn = document.getElementById('darkModeBtn');
+
+      darkBtn.addEventListener('click', function() {
+        bodyEl.classList.toggle('dark-romantico');
+        const icon = darkBtn.querySelector('i');
+        if (bodyEl.classList.contains('dark-romantico')) {
+          icon.classList.remove('fa-moon');
+          icon.classList.add('fa-sun');
+          darkBtn.querySelector('span').innerText = 'claro';
+        } else {
+          icon.classList.remove('fa-sun');
+          icon.classList.add('fa-moon');
+          darkBtn.querySelector('span').innerText = 'oscuro';
+        }
+      });
+
+      // -------------------------------------------------------------
+      // 5. EXTRAS: primera visita, pantalla completa
+      // -------------------------------------------------------------
+      
+      if (!localStorage.getItem('sanValentinUnico_YenDetalles')) {
+        localStorage.setItem('sanValentinUnico_YenDetalles', 'visto');
+        const msg = document.createElement('div');
+        msg.style.cssText = 'position:fixed; top:18px; left:50%; transform:translateX(-50%); background:rgba(230,184,183,0.2); backdrop-filter:blur(12px); padding:8px 22px; border-radius:50px; font-size:0.8rem; color:#7e6161; border:0.3px solid rgba(230,184,183,0.5); letter-spacing:2px; z-index:9999; font-family:Inter, sans-serif;';
+        msg.innerHTML = '💌 Un mensaje especial ha llegado · Solo para vosotros';
+        document.body.appendChild(msg);
+        setTimeout(() => { 
+          msg.style.transition = 'opacity 1s'; 
+          msg.style.opacity = '0'; 
+          setTimeout(() => msg.remove(), 1500); 
+        }, 4000);
+      }
+
+      const fsBtn = document.createElement('button');
+      fsBtn.innerHTML = '<i class="fas fa-expand"></i>';
+      fsBtn.style.cssText = 'position:fixed; bottom:18px; right:80px; background:rgba(255,245,240,0.75); backdrop-filter:blur(8px); border:0.3px solid rgba(230,184,183,0.6); border-radius:50%; width:40px; height:40px; font-size:1rem; color:#6d5252; cursor:pointer; z-index:99; display:flex; align-items:center; justify-content:center; transition:var(--transicion);';
+      
+      fsBtn.addEventListener('click', function() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      });
+      document.body.appendChild(fsBtn);
+
+      const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.attributeName === 'class') {
+            if (bodyEl.classList.contains('dark-romantico')) {
+              fsBtn.style.background = 'rgba(50,40,45,0.8)';
+              fsBtn.style.color = '#f0dad8';
+              fsBtn.style.borderColor = '#956b6b';
+            } else {
+              fsBtn.style.background = 'rgba(255,245,240,0.75)';
+              fsBtn.style.color = '#6d5252';
+              fsBtn.style.borderColor = 'rgba(230,184,183,0.6)';
+            }
+          }
+        });
+      });
+      observer.observe(bodyEl, { attributes: true });
+
+      let scrolled = false;
+      function handleScroll() { 
+        if (!scrolled) { 
+          scrolled = true; 
+          bodyEl.classList.add('scrolled'); 
+        } 
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('touchmove', handleScroll, { passive: true });
+
+    })();
+  </script>
+</body>
+</html>
